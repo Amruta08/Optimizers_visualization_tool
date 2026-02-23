@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Optimizer Viz Lab</title>
+</head>
+
+<body>
+  <div id="navbar">
+    <div class="navbar-content">
+      <div class="title-group">
+        <h1>Optimizer Viz Lab</h1>
+        <p>Interactive Loss Landscape Simulator</p>
+      </div>
+    </div>
+  </div>
+  <div id="app">
+    <div id="controls">
+      <h2 class="section-title">Simulation</h2>
+      <div class="global-controls">
+        <button id="playBtn">Play</button>
+        <button id="resetBtn">Reset</button>
+
+        <div class="toggle-row">
+          <label><input type="checkbox" id="gdToggle" checked> GD</label>
+          <label><input type="checkbox" id="momentumToggle" checked> Momentum</label>
+          <label><input type="checkbox" id="nagToggle" checked> NAG</label>
+          <label><input type="checkbox" id="AdaToggle" checked> AdaGrad</label>
+          <label><input type="checkbox" id="rmsToggle" checked> RMSProp</label>
+          <label><input type="checkbox" id="adamToggle" checked> Adam</label>
+        </div>
+
+        <input type="checkbox" id="trailToggle" checked>
+        Show Trails
+
+        <div class="optimizer-card">
+          <select id="landscapeSelect">
+            <option value="bowl">Bowl</option>
+            <option value="ravine">Ravine</option>
+            <option value="multi">Multi Well</option>
+            <option value="saddle">Saddle</option>
+            <option value="hills">Hills</option>
+            <option value="plateau">Plateau</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- GD -->
+      <h2 class="section-title">Optimizers</h2>
+      <div class="optimizer-card" id="gd-card">
+        <h3 class="card-header gd-title">
+          <label>
+            <input type="checkbox" id="gdToggle" checked>
+            GD
+          </label>
+        </h3>
+
+        <label>
+          Learning Rate
+          <span id="gd-lr-value">0.05</span>
+        </label>
+        <input type="range" id="gd-lr" min="0.001" max="0.5" step="0.001" value="0.05">
+      </div>
+
+      <!-- Momentum -->
+      <div class="optimizer-card" id="momentum-card">
+        <h3 class="card-header momentum-title" >
+          <label>
+            <input type="checkbox" id="momentumToggle" checked>
+            Momentum
+          </label>
+        </h3>
+
+        <label>
+          Learning Rate
+          <span id="mom-lr-value">0.05</span>
+        </label>
+        <input type="range" id="mom-lr" min="0.001" max="0.5" step="0.001" value="0.05">
+
+        <label>
+          Beta
+          <span id="mom-beta-value">0.9</span>
+        </label>
+        <input type="range" id="mom-beta" min="0.0" max="1.0" step="0.001" value="0.9">
+      </div>
+
+      <!-- NAG -->
+      <div class="optimizer-card" id="nag-card">
+        <h3 class="card-header nag-title">
+          <label>
+            <input type="checkbox" id="nagToggle" checked>
+            NAG
+          </label>
+        </h3>
+
+        <label>
+          Learning Rate
+          <span id="nag-lr-value">0.05</span>
+        </label>
+        <input type="range" id="nag-lr" min="0.001" max="0.5" step="0.001" value="0.05">
+
+        <label>
+          Beta
+          <span id="nag-beta-value">0.9</span>
+        </label>
+        <input type="range" id="nag-beta" min="0.0" max="1.0" step="0.001" value="0.9">
+      </div>
+
+      <!-- AdaGrad -->
+      <div class="optimizer-card" id="adagrad-card">
+        <h3 class="card-header adagrad-title">
+          <label>
+            <input type="checkbox" id="AdaToggle" checked>
+            AdaGrad
+          </label>
+        </h3>
+
+        <label>
+          Learning Rate
+          <span id="ada-lr-value">0.05</span>
+        </label>
+        <input type="range" id="ada-lr" min="0.001" max="0.5" step="0.001" value="0.05">
+      </div>
+
+      <!-- RMSProp -->
+      <div class="optimizer-card" id="rms-card">
+        <h3 class="card-header rms-title">
+          <label>
+            <input type="checkbox" id="rmsToggle" checked>
+            RMSProp
+          </label>
+        </h3>
+
+        <label>
+          Learning Rate
+          <span id="rms-lr-value">0.05</span>
+        </label>
+        <input type="range" id="rms-lr" min="0.001" max="0.5" step="0.001" value="0.05">
+
+        <label>
+          Beta
+          <span id="rms-beta-value">0.9</span>
+        </label>
+        <input type="range" id="rms-beta" min="0.5" max="0.999" step="0.001" value="0.9">
+      </div>
+
+      <!-- Adam -->
+      <div class="optimizer-card" id="adam-card">
+        <h3 class="card-header adam-title">
+          <label>
+            <input type="checkbox" id="adamToggle" checked>
+            Adam
+          </label>
+        </h3>
+
+        <label>
+          Learning Rate
+          <span id="adam-lr-value">0.05</span>
+        </label>
+        <input type="range" id="adam-lr" min="0.001" max="0.5" step="0.001" value="0.05">
+
+        <label>
+          Beta1
+          <span id="adam-b1-value">0.9</span>
+        </label>
+        <input type="range" id="adam-b1" min="0.0" max="1.0" step="0.001" value="0.9">
+
+        <label>
+          Beta2
+          <span id="adam-b2-value">0.9</span>
+        </label>
+        <input type="range" id="adam-b2" min="0.5" max="0.999" step="0.001" value="0.9">
+      </div>
+
+    </div>
+    <div id="scene-container"></div>
+  </div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,161 @@
+body {
+    margin: 0;
+    font-family: sans-serif;
+    background: #f5f5f5;
+}
+
+#navbar {
+    background: linear-gradient(90deg, #7c3aed, #5b21b6);
+    padding: 12px 28px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.optimizer-card {
+    background: #fafafa;
+    padding: 15px;
+    margin-bottom: 18px;
+    border-radius: 8px;
+    border: 1px solid #e5e5e5;
+}
+
+.optimizer-card h3 {
+    margin-top: 0;
+    font-size: 16px;
+    margin-bottom: 10px;
+}
+
+#app {
+    display: flex;
+    height: calc(100vh - 92px);
+}
+
+#controls {
+    width: 320px;
+    background: #ffffff;
+    padding: 20px;
+    overflow-y: auto;
+    border-right: 1px solid #ddd;
+}
+
+.global-controls {
+    margin-bottom: 25px;
+}
+
+.toggle-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 10px 0;
+}
+
+#scene-container {
+    flex: 1;
+    position: relative;
+}
+
+button {
+    background: #7c3aed;
+    color: white;
+    border: 1px solid #333;
+    padding: 8px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #6d28d9;
+}
+
+input[type="range"] {
+    width: 100%;
+    margin-bottom: 10px;
+    accent-color: #7c3aed;
+    height: 6px;
+    border-radius: 3px;
+}
+
+
+label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 14px;
+    margin-bottom: 4px;
+}
+
+.section-title {
+    font-size: 14px;
+    font-weight: 600;
+    text-transform: uppercase;
+    color: #666;
+    margin: 20px 0 10px;
+    letter-spacing: 1px;
+}
+
+.optimizer-card.inactive {
+    opacity: 0.4;
+}
+
+.subtitle {
+    display: block;
+    font-size: 12px;
+    font-weight: normal;
+    color: #777;
+}
+
+.card-header {
+    margin: 0 0 12px 0;
+    font-size: 16px;
+}
+
+.card-header label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+}
+
+.optimizer-card.inactive {
+    opacity: 0.4;
+}
+
+.navbar-content {
+    display: flex;
+    align-items: center;
+}
+
+.title-group h1 {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 700;
+    color: white;
+}
+
+.title-group p {
+    margin: 2px 0 0 0;
+    font-size: 12px;
+    color: #e9d5ff;
+}
+
+.gd-title {
+  color: #ff0000;
+}
+
+.momentum-title {
+  color: #00c853;   
+}
+
+.nag-title {
+  color: #2962ff;   
+}
+
+.adagrad-title {
+  color: #f9a825; 
+}
+
+.rms-title {
+  color: #00bcd4;   
+}
+
+.adam-title {
+  color: #d500f9;   
+}
