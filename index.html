@@ -23,38 +23,55 @@
         <button id="playBtn">Play</button>
         <button id="resetBtn">Reset</button>
 
-        <div class="toggle-row">
-          <label><input type="checkbox" id="gdToggle" checked> GD</label>
-          <label><input type="checkbox" id="momentumToggle" checked> Momentum</label>
-          <label><input type="checkbox" id="nagToggle" checked> NAG</label>
-          <label><input type="checkbox" id="AdaToggle" checked> AdaGrad</label>
-          <label><input type="checkbox" id="rmsToggle" checked> RMSProp</label>
-          <label><input type="checkbox" id="adamToggle" checked> Adam</label>
+        <h2 class="section-title">Visualization</h2>
+        <label>Choose a loss Landscape :-</label>
+        <div class="outline-card">
+          <select id="landscapeSelect">
+            <option value="bowl">Bowl</option>
+            <option value="ravine">Ravine</option>
+            <option value="multi">Local Minima</option>
+            <option value="saddle">Saddle</option>
+            <option value="hills">Hills</option>
+            <option value="plateau">Plateau</option>
+            <option value="plateau2">Extended Plateau</option>
+          </select>
         </div>
 
         <input type="checkbox" id="trailToggle" checked>
         Show Trails
 
-        <div class="optimizer-card">
-          <select id="landscapeSelect">
-            <option value="bowl">Bowl</option>
-            <option value="ravine">Ravine</option>
-            <option value="multi">Multi Well</option>
-            <option value="saddle">Saddle</option>
-            <option value="hills">Hills</option>
-            <option value="plateau">Plateau</option>
+        <h2 class="section-title">Ride Mode</h2>
+
+        <label for="rideSelect">Select an optimizer to ride :-</label>
+        <div class="outline-card">
+          <select id="rideSelect">
+            <option value="none">None</option>
+            <option value="gd">GD</option>
+            <option value="momentum">Momentum</option>
+            <option value="nag">NAG</option>
+            <option value="adagrad">AdaGrad</option>
+            <option value="rmsprop">RMSProp</option>
+            <option value="adam">Adam</option>
           </select>
         </div>
+
       </div>
 
       <!-- GD -->
       <h2 class="section-title">Optimizers</h2>
+      <div class="toggle-row">
+        <label><input type="checkbox" id="gdToggle" checked> GD</label>
+        <label><input type="checkbox" id="momentumToggle" checked> Momentum</label>
+        <label><input type="checkbox" id="nagToggle" checked> NAG</label>
+        <label><input type="checkbox" id="AdaToggle" checked> AdaGrad</label>
+        <label><input type="checkbox" id="rmsToggle" checked> RMSProp</label>
+        <label><input type="checkbox" id="adamToggle" checked> Adam</label>
+      </div>
+
+
       <div class="optimizer-card" id="gd-card">
         <h3 class="card-header gd-title">
-          <label>
-            <input type="checkbox" id="gdToggle" checked>
-            GD
-          </label>
+          GD
         </h3>
 
         <label>
@@ -66,11 +83,8 @@
 
       <!-- Momentum -->
       <div class="optimizer-card" id="momentum-card">
-        <h3 class="card-header momentum-title" >
-          <label>
-            <input type="checkbox" id="momentumToggle" checked>
-            Momentum
-          </label>
+        <h3 class="card-header momentum-title">
+          Momentum
         </h3>
 
         <label>
@@ -89,10 +103,7 @@
       <!-- NAG -->
       <div class="optimizer-card" id="nag-card">
         <h3 class="card-header nag-title">
-          <label>
-            <input type="checkbox" id="nagToggle" checked>
-            NAG
-          </label>
+          NAG
         </h3>
 
         <label>
@@ -111,10 +122,7 @@
       <!-- AdaGrad -->
       <div class="optimizer-card" id="adagrad-card">
         <h3 class="card-header adagrad-title">
-          <label>
-            <input type="checkbox" id="AdaToggle" checked>
-            AdaGrad
-          </label>
+          AdaGrad
         </h3>
 
         <label>
@@ -127,10 +135,7 @@
       <!-- RMSProp -->
       <div class="optimizer-card" id="rms-card">
         <h3 class="card-header rms-title">
-          <label>
-            <input type="checkbox" id="rmsToggle" checked>
-            RMSProp
-          </label>
+          RMSProp
         </h3>
 
         <label>
@@ -149,10 +154,7 @@
       <!-- Adam -->
       <div class="optimizer-card" id="adam-card">
         <h3 class="card-header adam-title">
-          <label>
-            <input type="checkbox" id="adamToggle" checked>
-            Adam
-          </label>
+          Adam
         </h3>
 
         <label>

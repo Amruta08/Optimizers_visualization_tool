@@ -44,7 +44,6 @@ controls.target.set(0, 0, 0);
 
 
 // GLOBAL STATE
-let mode = "basic"
 let isPlaying = false;
 let currentLandscape = "bowl";
 let showTrails = true;
@@ -53,6 +52,10 @@ const defaultStart = { x: 5, y: 5 };
 let startPosition = { ...defaultStart };
 
 let optimizers = [];
+
+let rideTarget = null;
+let rideLocked = false;
+
 
 function createOptimizer(type) {
     return {
@@ -94,10 +97,10 @@ function loss(x, y) {
         const bowl = 0.05 * (x * x + y * y);
 
         const r1 = (x - 2) * (x - 2) + (y - 1) * (y - 1);
-        const well1 = 2 * Math.exp(-r1 / 0.5);  
+        const well1 = 2 * Math.exp(-r1 / 0.5);
 
         const r2 = (x + 2) * (x + 2) + (y + 1) * (y + 1);
-        const well2 = 4 * Math.exp(-r2 / 3);    
+        const well2 = 4 * Math.exp(-r2 / 3);
 
         return bowl - well1 - well2;
     }
@@ -110,7 +113,22 @@ function loss(x, y) {
     if (currentLandscape === "plateau") {
         return 2 * Math.tanh(0.5 * x) + 2 * Math.tanh(0.5 * y);
     }
+    if (currentLandscape === "plateau2") {
+        const scale = 0.8;
+        const spacing = 4;
 
+        const terracesX =
+            Math.tanh(scale * (x + spacing)) +
+            Math.tanh(scale * x) +
+            Math.tanh(scale * (x - spacing));
+
+        const terracesY =
+            Math.tanh(scale * (y + spacing)) +
+            Math.tanh(scale * y) +
+            Math.tanh(scale * (y - spacing));
+
+        return 2 * terracesX + 2 * terracesY;
+    }
 }
 
 
@@ -160,8 +178,8 @@ function gradient(x, y) {
     }
     if (currentLandscape === "hills") {
         return {
-            dx: Math.cos(x),      
-            dy: -Math.sin(y)     
+            dx: Math.cos(x),
+            dy: -Math.sin(y)
         };
     }
     if (currentLandscape === "plateau") {
@@ -170,6 +188,27 @@ function gradient(x, y) {
 
         return { dx, dy };
     }
+    if (currentLandscape === "plateau2") {
+        const scale = 0.8;
+        const spacing = 4;
+
+        const dx =
+            2 * scale * (
+                (1 - Math.pow(Math.tanh(scale * (x + spacing)), 2)) +
+                (1 - Math.pow(Math.tanh(scale * x), 2)) +
+                (1 - Math.pow(Math.tanh(scale * (x - spacing)), 2))
+            );
+
+        const dy =
+            2 * scale * (
+                (1 - Math.pow(Math.tanh(scale * (y + spacing)), 2)) +
+                (1 - Math.pow(Math.tanh(scale * y), 2)) +
+                (1 - Math.pow(Math.tanh(scale * (y - spacing)), 2))
+            );
+
+        return { dx, dy };
+    }
+
 }
 
 
@@ -203,9 +242,9 @@ function buildLandscape() {
 
     const colors = [];
 
-    const lowColor = new THREE.Color(0x313695);   
-    const midColor = new THREE.Color(0xffffff);   
-    const highColor = new THREE.Color(0xa50026);  
+    const lowColor = new THREE.Color(0x313695);
+    const midColor = new THREE.Color(0xffffff);
+    const highColor = new THREE.Color(0xa50026);
 
     for (let i = 0; i < position.count; i++) {
 
@@ -468,7 +507,27 @@ function animate() {
         updateOptimizers();
     }
     renderState();
-    controls.update();
+    if (rideTarget && rideLocked) {
+
+        const height = loss(rideTarget.x, rideTarget.y);
+
+        const targetPosition = new THREE.Vector3(
+            rideTarget.x,
+            height + 4,
+            -rideTarget.y
+        );
+
+        camera.position.lerp(targetPosition, 0.1);
+
+        camera.lookAt(
+            rideTarget.x,
+            height,
+            -rideTarget.y
+        );
+
+    } else {
+        controls.update();
+    }
     renderer.render(scene, camera);
 }
 
@@ -512,8 +571,18 @@ document.getElementById("adamToggle").addEventListener("change", (e) => {
 const btn = document.getElementById("playBtn");
 btn.addEventListener("click", () => {
     isPlaying = !isPlaying;
+
+    if (isPlaying && rideTarget) {
+        rideLocked = true;
+    }
+
+    if (!isPlaying) {
+        rideLocked = false;
+    }
+
     btn.textContent = isPlaying ? "Pause" : "Play";
-})
+});
+
 
 // Reset control
 function resetSimulation() {
@@ -622,16 +691,16 @@ document.getElementById("trailToggle").addEventListener("change", (e) => {
 
 // Parameter value display
 function bindSlider(sliderId, valueId, callback, decimals = 3) {
-  const slider = document.getElementById(sliderId);
-  const valueSpan = document.getElementById(valueId);
+    const slider = document.getElementById(sliderId);
+    const valueSpan = document.getElementById(valueId);
 
-  valueSpan.textContent = slider.value;
+    valueSpan.textContent = slider.value;
 
-  slider.addEventListener("input", (e) => {
-    const value = parseFloat(e.target.value);
-    valueSpan.textContent = value.toFixed(decimals);
-    callback(value);
-  });
+    slider.addEventListener("input", (e) => {
+        const value = parseFloat(e.target.value);
+        valueSpan.textContent = value.toFixed(decimals);
+        callback(value);
+    });
 }
 
 // Bind All Sliders
@@ -653,12 +722,12 @@ bindSlider("adam-b1", "adam-b1-value", v => adam.beta1 = v);
 bindSlider("adam-b2", "adam-b2-value", v => adam.beta2 = v);
 
 function updateCardState(toggleId, cardId) {
-  const toggle = document.getElementById(toggleId);
-  const card = document.getElementById(cardId);
+    const toggle = document.getElementById(toggleId);
+    const card = document.getElementById(cardId);
 
-  toggle.addEventListener("change", () => {
-    card.classList.toggle("inactive", !toggle.checked);
-  });
+    toggle.addEventListener("change", () => {
+        card.classList.toggle("inactive", !toggle.checked);
+    });
 }
 
 updateCardState("gdToggle", "gd-card");
@@ -667,3 +736,42 @@ updateCardState("nagToggle", "nag-card");
 updateCardState("AdaToggle", "adagrad-card");
 updateCardState("rmsToggle", "rms-card");
 updateCardState("adamToggle", "adam-card");
+
+
+// Select optimizer to ride
+const rideSelect = document.getElementById("rideSelect");
+
+rideSelect.addEventListener("change", (e) => {
+
+    if (isPlaying) {
+        rideSelect.value = rideTarget ? rideTarget.type : "none";
+        return;
+    }
+
+    const value = e.target.value;
+
+    if (value === "none") {
+        rideTarget = null;
+        return;
+    }
+
+    rideTarget = optimizers.find(o => o.type === value);
+
+    const height = loss(rideTarget.x, rideTarget.y);
+
+    camera.position.set(
+        rideTarget.x + 2,
+        height + 4,
+        -rideTarget.y + 2
+    );
+
+    camera.lookAt(
+        rideTarget.x,
+        height,
+        -rideTarget.y
+    );
+
+});
+
+
+

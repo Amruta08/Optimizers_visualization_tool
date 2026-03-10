@@ -10,12 +10,25 @@ body {
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
 }
 
-.optimizer-card {
+.outline-card {
     background: #fafafa;
     padding: 15px;
     margin-bottom: 18px;
     border-radius: 8px;
     border: 1px solid #e5e5e5;
+}
+
+
+.optimizer-card {
+    background: #ffffff;
+    padding: 16px;
+    margin-bottom: 18px;
+    border-radius: 10px;
+    border: 1px solid #e8e8e8;
+
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
 
 .optimizer-card h3 {
@@ -137,25 +150,40 @@ label {
 }
 
 .gd-title {
-  color: #ff0000;
+    color: #ff0000;
 }
 
 .momentum-title {
-  color: #00c853;   
+    color: #00c853;
 }
 
 .nag-title {
-  color: #2962ff;   
+    color: #2962ff;
 }
 
 .adagrad-title {
-  color: #f9a825; 
+    color: #f9a825;
 }
 
 .rms-title {
-  color: #00bcd4;   
+    color: #00bcd4;
 }
 
 .adam-title {
-  color: #d500f9;   
+    color: #d500f9;
+}
+
+.title-modes {
+    margin-left: auto;
+    display: flex;
+    gap: 10px;
+}
+
+select {
+    width: 100%;
+    padding: 6px 8px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    margin: 6px 0 12px;
+    font-size: 14px;
 }
